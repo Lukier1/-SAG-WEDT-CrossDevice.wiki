@@ -21,17 +21,17 @@ AOL query log: http://jeffhuang.com/search_query_logs.html
 
 # Dane, materiały, wiedza:
 > Research papers na temat cross-device:
-Characterizing and Supporting Cross-Device Search Tasks:
+* Characterizing and Supporting Cross-Device Search Tasks: 
 http://research.microsoft.com/en-us/um/people/ryenw/papers/wangwsdm2013.pdf
-Cross-device search:
+* Cross-device search:
 http://research.microsoft.com/en-us/um/people/ryenw/papers/MontanezCIKM2014.pdf
-Cross-Device Tracking: Matching Devices and Cookies:
+* Cross-Device Tracking: Matching Devices and Cookies:
 https://arxiv.org/pdf/1510.01175.pdf
-Supporting Cross-Device Web Search with Social Navigation-Based Mobile Touch Interactions:
+* Supporting Cross-Device Web Search with Social Navigation-Based Mobile Touch Interactions:
 http://www2.pitt.edu/~shh69/resources/umap2015-128.pdf
-Predicting the connection between mobile devices and cookies:
+* Predicting the connection between mobile devices and cookies:
 http://www.few.vu.nl/nl/Images/werkstuk-nap_tcm243-790677.pdf
-> Cross-device: co to jest, terminologia, etc.:
+* > Cross-device: co to jest, terminologia, etc.:
 https://www.crosswise.com/cross-device-learning-center/what-is-a-probabilistic-device-map/
 http://assets.tapad.com/tapad-terminology/Tapad-Data-Terminology.pdf
 
