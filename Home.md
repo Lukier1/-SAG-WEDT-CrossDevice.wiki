@@ -1,4 +1,4 @@
-### Projet SAG + WEDT
+# Projet SAG + WEDT
 
 
 ##  Cross-device na podstawie fraz z wyszukiwarki
@@ -8,18 +8,18 @@ Cześć tekstowa: Analiza fraz wyszukiwania
 Część agentowa: rozproszona architektura dla wielu strumieni danych
 
 
-# Harmonogram:
+### Harmonogram:
 10.11 - uzgodnienie zakresu i wstępnej koncepcji realizacji
 9.12 - zakończone projektowanie i wybrana platforma implementacji
 25.01 - krótka (5min) prezentacja wyników podczas wykładu
 27.01 - oddanie projektu, złożenie sprawozdań
 
 
-# Nasz zbiór danych:
+## Nasz zbiór danych:
 AOL query log: http://jeffhuang.com/search_query_logs.html
 
 
-# Dane, materiały, wiedza:
+## Dane, materiały, wiedza:
 Research papers na temat cross-device:
 * Characterizing and Supporting Cross-Device Search Tasks: 
 http://research.microsoft.com/en-us/um/people/ryenw/papers/wangwsdm2013.pdf
@@ -36,7 +36,7 @@ https://www.crosswise.com/cross-device-learning-center/what-is-a-probabilistic-d
 http://assets.tapad.com/tapad-terminology/Tapad-Data-Terminology.pdf
 
 
-# TODO:
+## TODO:
 1. ogarnąć jakiś dobry zbiór danych (historia przeglądarki wielu użytkowników z różnych urządzeń/węzłów sieci lub coś podobnego):
 pobrać te “najlepsze” z neta
 zobaczyć co w tych zbiorach siedzi -> warunkiem “dobrej jakości” zbioru jest zawartość czegoś, co można by wykorzystać jako “frazy wyszukiwania” oraz istnienie danych identyfikujących w jakiś sposób użytkowników/urządzenia (w końcu na jakichś kryteriach ma ten cross-device działać, si?)
