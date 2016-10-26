@@ -20,7 +20,7 @@ AOL query log: http://jeffhuang.com/search_query_logs.html
 
 
 # Dane, materiały, wiedza:
-> Research papers na temat cross-device:
+Research papers na temat cross-device:
 * Characterizing and Supporting Cross-Device Search Tasks: 
 http://research.microsoft.com/en-us/um/people/ryenw/papers/wangwsdm2013.pdf
 * Cross-device search:
