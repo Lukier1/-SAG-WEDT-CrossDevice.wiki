@@ -34,7 +34,7 @@ AOL query log: http://jeffhuang.com/search_query_logs.html
 * AnonID – anonimowy ID użytkownika
 * Query – zapytanie użytkownika (oczyszczone z większości interpunkcji, tylko małe litery)
 * QueryTime – czas (data) wysłania zapytania
-* ItemRank – liczba kliknięć w link wyniku danego zapytania (???) <- A nie przypadkiem pozycja wybranego linka z wyyniku zapytania(Łukasz)
+* ItemRank – liczba kliknięć w link wyniku danego zapytania (???) <- **A nie przypadkiem pozycja wybranego linka z wyyniku zapytania(Łukasz)**
 * ClickURL – adres URL domeny kliniętego wyniku zapytania
 
 **Założenia / obserwacje:**
