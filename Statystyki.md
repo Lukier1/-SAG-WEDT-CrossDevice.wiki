@@ -9,5 +9,6 @@
 ## 5.     Liczba zapytań bez kliknięcia w link  
 ## 6.     Liczba zapytań z kliknięciem w link  
 ## 7.     Liczba różnych linków/URLi w zapytaniach.  
+[Query](https://github.com/Lukier1/-SAG-WEDT-CrossDevice/blob/master/stats/sql_queries/stat7.sql)
 ## 8.     Liczba różnych dni (dat), w których użytkownik wysyłał jakiekolwiek zapytania.   
 ## 9.     Liczba różnych linków/URLi w zapytaniach dla każdego użytkownika.  
