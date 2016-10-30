@@ -34,7 +34,7 @@ AOL query log: http://jeffhuang.com/search_query_logs.html
 * AnonID – anonimowy ID użytkownika
 * Query – zapytanie użytkownika (oczyszczone z większości interpunkcji, tylko małe litery)
 * QueryTime – czas (data) wysłania zapytania
-* ItemRank – liczba kliknięć w link wyniku danego zapytania (???) <- **A nie przypadkiem pozycja wybranego linka z wyyniku zapytania(Łukasz)**
+* ItemRank – pozycja wybranego linka w liście wyników wyszukiwania
 * ClickURL – adres URL domeny kliniętego wyniku zapytania
 
 **Założenia / obserwacje:**
@@ -131,9 +131,9 @@ True negative - correct prediction that connection doesn’t exist
 **Platformy, technologie:**
 
 - Java, Scala, Python
-- systemy agentowe: [Java/Scala] Akka, JADEX, [Python] SPADE, Pykka
+- systemy agentowe: [Java/Scala] Akka, JADEX, JADE, [Python] SPADE, Pykka, Pulsar
 - uczenie maszynowe, NLP: [Java/Scala] MLlib, Java-ML, OpenNLP, ScalaNLP, [Python] numpy, scipy, scikit-learn, NLTK, [Java/Scala/Python] xgboost
-- różne: GraphX, mongodb, sqlite
+- różne: GraphX, mongodb, sqlite, MySQL
 
 ## Problemy, wyzwania, rzeczy do ustalenia...
 
