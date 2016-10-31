@@ -1,7 +1,18 @@
 # **Tu wklejamy propozycje rozwiązań poszczególnych problemów**
 
-## 4. Jak zorganizować wygenerowanie dodatkowego atrybutu DeviceID?
-Rozwiązanie punktu 4 (Szimi):  
+## 1. Jak zorganizować wygenerowanie dodatkowego atrybutu DeviceID?
+
+**Kmina Dawida:**
+
+1. ustalić typy urządzeń i maksymalną liczbę urządzeń na użytkownika (np. {desktop/laptop, telefon, tablet}, maks urządzeń na użytkownika: 3)
+2. ustalić rozkład prawdopodobieństw dla wykorzystywanych urządzeń (np. desktop/laptop – 60%, telefon – 35%, tablet – 5%)
+3. dla każdego użytkownika wylosować liczbę urządzeń jakimi dysponuje (zakres <1, 3>) - N
+4. podzielić zapytania każdego użytkownika na N grup (grupy zapytań względem typu urządzenia danego użytkownika) wg zasad:
+  1. zapytania związane z tym samym hasłem i/lub linkiem wysłane w małych odstępach czasu (1-3 minuty) należą do tej samej grupy
+  2. najbardziej prawdopodobne jest występowanie większej liczby zapytań w grupie desktop/laptop
+
+**Rozwiązanie wg Szimiego:**
+
 Po pierwsze skoro wybieramy userów z wiecej niż 100 wpisami, to załóżmy, że muszą oni mieć conajmniej dwa urządzenia.  
 Liczbę urządzeń proponuję uzależnić od liczby wpisów użytkownika.
 
