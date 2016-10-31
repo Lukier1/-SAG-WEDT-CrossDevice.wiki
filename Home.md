@@ -7,7 +7,7 @@ Cześć tekstowa: Analiza fraz wyszukiwania
 
 Część agentowa: rozproszona architektura dla wielu strumieni danych
 
-**słowa kluczowe:** *probabilistic device matching, predictive modelling, record linkage, cross-device search*
+**słowa kluczowe:** *probabilistic device matching, predictive modelling, record linkage, cross-device search, query classification, topic modelling, query clustering, query expansion, LDA - Latent Dirichlet Allocation, SLA - Search Log Analysis*
 
 ### Harmonogram:
 
@@ -53,16 +53,6 @@ Rodzaje urządzeń z jakich mogłyby być wysyłane zapytania (rok 2016):
 - Konsole do gier
 - Inne
 
-**Jak podejść do dołożenia atrybutu DeviceID:**
-
-1. ustalić typy urządzeń i maksymalną liczbę urządzeń na użytkownika (np. {desktop/laptop, telefon, tablet}, maks urządzeń na użytkownika: 3)
-2. ustalić rozkład prawdopodobieństw dla wykorzystywanych urządzeń (np. desktop/laptop – 60%, telefon – 35%, tablet – 5%)
-3. dla każdego użytkownika wylosować liczbę urządzeń jakimi dysponuje (zakres <1, 3>) - N
-4. podzielić zapytania każdego użytkownika na N grup (grupy zapytań względem typu urządzenia danego użytkownika) wg zasad:
-  1. zapytania związane z tym samym hasłem i/lub linkiem wysłane w małych odstępach czasu (1-3 minuty) należą do tej samej grupy
-  2. najbardziej prawdopodobne jest występowanie większej liczby zapytań w grupie desktop/laptop
-
-
 **Przydatne statystyki:**
 
 1. Liczba zapytań na użytkownika
@@ -76,7 +66,7 @@ Rodzaje urządzeń z jakich mogłyby być wysyłane zapytania (rok 2016):
 
 
 ## Baza wiedzy:
-**Research papers:**
+**Cross-device: research papers:**
 * Characterizing and Supporting Cross-Device Search Tasks: 
 http://research.microsoft.com/en-us/um/people/ryenw/papers/wangwsdm2013.pdf
 * Cross-device search:
@@ -87,10 +77,10 @@ https://arxiv.org/pdf/1510.01175.pdf
 http://www.few.vu.nl/nl/Images/werkstuk-nap_tcm243-790677.pdf
 * An Analysis of Cross-Device Search:
 https://www.ml.cmu.edu/research/dap-papers/dap_montanez.pdf
-* Cookieless Cross-Device Matching System:
+* **Cookieless Cross-Device Matching System:**
 https://wiki.eecs.yorku.ca/course_archive/2014-15/F/4412/_media/02_-_cookieless_cross-device_matching_system.pdf
 
-**Inne:**
+**Cross-device: pozostale:**
 * Cross-device - terminologia:
 http://assets.tapad.com/tapad-terminology/Tapad-Data-Terminology.pdf
 * Demystifying Cross-Device:
@@ -109,24 +99,32 @@ https://www.crosswise.com/cross-device-learning-center/device-map-accuracy-preci
 * zasięg, skala: *recall = true positives / (true positives + false negatives)*
 * najbardziej reprezentatywnymi z powyższych są: precision, specificity i recall
 
-False positive – incorrect prediction that connection exists between two devices
+**False positive** – incorrect prediction that connection exists between two devices
 
-True posistive – correct prediction that connection exists
+**True posistive** – correct prediction that connection exists
 
-False negative - incorrect prediction that connection doesn’t exist
+**False negative** - incorrect prediction that connection doesn’t exist
 
-True negative - correct prediction that connection doesn’t exist
+**True negative** - correct prediction that connection doesn’t exist
 
+**Część tekstowa: research papers:**
+* Behavior-driven Clustering of Queries into Topics:
+http://www.lajello.com/papers/cikm11.pdf
+* **Similarity Measures for Categorical Data: A Comparative Evaluation:**
+http://www-users.cs.umn.edu/~sboriah/PDFs/BoriahBCK2008.pdf
+* **Mining Search Topics from a Code Search Engine Usage Log:**
+http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.449.5647&rep=rep1&type=pdf
+* **Extracting user interests from search query logs: A clustering approach (podejście testowane na zbiorze AOL):**
+http://liris.cnrs.fr/Documents/Liris-4685.pdf
+* **Techniques for Deep Query Understanding:**
+https://arxiv.org/ftp/arxiv/papers/1505/1505.05187.pdf
+* **Automatic Classification of Web Queries Using Very Large Unlabeled Query Logs:**
+http://ir.cs.georgetown.edu/publications/downloads/a9-beitzel.pdf
+* Beyond Click Graph: Topic Modeling for Search Engine Query Log Analysis:
+http://www.cs.ust.hk/faculty/wilfred/paper/dasfaa13b.pdf
 
-**Do części tekstowej projektu:**
-* https://pdfs.semanticscholar.org/30fd/857fc874e587f0c653d5b1853d7fa0d4b490.pdf
-* https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/HassanEMNLP2013.pdf
-* http://sifaka.cs.uiuc.edu/czhai/pub/sigir05-if.pdf
+**Część tekstowa: pozostałe:**
 * https://en.wikipedia.org/wiki/Web_query_classification
-* http://www.aclweb.org/anthology/W10-3901
-* https://people.cs.umass.edu/~yanlei/publications/vldb00.pdf
-* https://arxiv.org/ftp/arxiv/papers/1505/1505.05187.pdf
-* http://it4bi.univ-tours.fr/it4bi/medias/pdfs/Query-Understanding.pdf
 
 **Platformy, technologie:**
 
@@ -134,6 +132,19 @@ True negative - correct prediction that connection doesn’t exist
 - systemy agentowe: [Java/Scala] Akka, JADEX, JADE, [Python] SPADE, Pykka, Pulsar
 - uczenie maszynowe, NLP: [Java/Scala] MLlib, Java-ML, OpenNLP, ScalaNLP, [Python] numpy, scipy, scikit-learn, NLTK, [Java/Scala/Python] xgboost
 - różne: GraphX, mongodb, sqlite, MySQL
+
+analiza semantyczna tekstu - biblioteki:
+- http://www.nzdl.org/Kea/index.html
+- https://github.com/aneesha/RAKE
+- https://github.com/ziqizhang/jate
+
+LDA modelling - libraries:
+- https://rstudio-pubs-static.s3.amazonaws.com/79360_850b2a69980c4488b1db95987a24867a.html
+- http://spark.apache.org/docs/latest/mllib-clustering.html#latent-dirichlet-allocation-lda
+- http://www-nlp.stanford.edu/software/tmt/tmt-0.4/
+- http://lintool.github.io/Mr.LDA/
+- https://databricks.com/blog/2015/03/25/topic-modeling-with-lda-mllib-meets-graphx.html
+
 
 ## Problemy, wyzwania, rzeczy do ustalenia...
 
