@@ -23,4 +23,5 @@ Wynik: 19'442'629
 [Query](https://github.com/Lukier1/-SAG-WEDT-CrossDevice/blob/master/stats/sql_queries/stat7.sql)  
 Wynik: 1'632'789
 ## 8.     Liczba różnych dni (dat), w których użytkownik wysyłał jakiekolwiek zapytania.   
+[Query w godzinach](https://github.com/Lukier1/-SAG-WEDT-CrossDevice/blob/master/stats/sql_queries/stat9_hours.sql)
 ## 9.     Liczba różnych linków/URLi w zapytaniach dla każdego użytkownika.  
