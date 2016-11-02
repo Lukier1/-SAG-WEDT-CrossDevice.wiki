@@ -13,6 +13,9 @@
 
 <img src="https://github.com/Lukier1/-SAG-WEDT-CrossDevice/blob/master/koncepcje/przetwarzanie_ogolnie.png" width="600">
 
+* na tym diagramie przedstawiłem jakby sekwencyjność/etapowość przetwarzania: najpierw jest budowanie bazy kategorii zapytań dla każdego z urządzeń, a następnie właściwe przetwarzanie i obliczanie prawdopodobieństw powiązań między urządzeniami na podstawie bazy kategorii stworzonej poprzednio
+* ^ powyższe w sumie można też zrównoleglić - skomplikuje to trochę system, ale da więcej pola do popisu przy tworzeniu różnych (specjalizowanych) agentów i protokołów komunikacji między nimi (np. agent liczący powiązania między urządzeniami może wypytywać grupę agentów zajmujących w tym samym czasie się budowaniem bazy kategorii dla nich, etc.)
+
 **Wyświetlania wyniku:**
 * wartość *recall*
 * wartość *precision*
