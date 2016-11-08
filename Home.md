@@ -17,7 +17,7 @@ Część agentowa: rozproszona architektura dla wielu strumieni danych
 - 27.01 - oddanie projektu, złożenie sprawozdań
 
 
-## Nasz zbiór danych:
+## Wykorzystywany zbiór danych:
 
 AOL query log: http://jeffhuang.com/search_query_logs.html
 -	dane prawdziwych zapytań z okresu 1 marca 2006 – 31 maja 2006 (3 miesiące)
@@ -43,26 +43,6 @@ AOL query log: http://jeffhuang.com/search_query_logs.html
 2. Zapytania tego samego użytkownika zbliżone czasowo prawdopodobnie pochodzą z tego samego urządzenia
 3. Wyekstrahowane słowa kluczowe z linków można wykorzystać do określenia dziedziny poszukiwań danego użytkownika
 4. Dane, z których nasza aplikacja będzie korzystała będą formatu: {DeviceID, Query, QueryTime, ItemRank, ClickURL} --> AnonID będzie służyć do testowania poprawności aplikacji
-
-Rodzaje urządzeń z jakich mogłyby być wysyłane zapytania (rok 2016):
-- Komputer PC / laptop (~55%)
-- Telefon komórkowy (~40%)
-- Tablet (~5%)
-- Urządzenie ‘wearable’ (smartwatch)
-- Telewizor SmartTV
-- Konsole do gier
-- Inne
-
-**Przydatne statystyki:**
-
-1. Liczba zapytań na użytkownika
-2. Liczba urządzeń na użytkownika
-3. Liczba wszystkich różnych urządzeń
-4. Liczba wszystkich różnych użytkowników
-5. Liczba zapytań bez kliknięcia w link
-6. Liczba zapytań z kliknięciem w link
-7. Liczba różnych linków/URLi w zapytaniach.
-8. Liczba różnych dni (dat), w których użytkownik wysyłał jakiekolwiek zapytania.
 
 
 ## Baza wiedzy:
@@ -150,22 +130,16 @@ LDA modelling - libraries:
 
 1. Jaki konkretnie mamy cel do zrealizowania? Jak dany aplikacja ma się przysłużyć użytkownikowi? Ma tylko pokazać prawdopodobne powiązania między określonymi urządzeniami/użytkownikami (w sensie, że to jest z określonym prawdopodobieństwem ten sam użytkownik) czy też oferować coś więcej? Jeśli tak, to co?
 2. Jak użyć wartości atrybutu *ItemRank*? Może w czymś pomóc?
-3. Z jaką minimalną liczbą zapytań bierzemy użytkowników pod lupę?
-4. Jak zorganizować wygenerowanie dodatkowego atrybutu **DeviceID**?
-  1. W jakiś szybki (czyli pewnie zautomatyzowany sposób) trzeba to zrobić – jaki?
-  2. Dane po tym powinny mieć jakiś sens (np. nie powinniśmy dopuścić do sytuacji, że kolejne zapytania tego samego użytkownika w odstępie pojedynczych sekund są wysyłane z różnych urządzeń, etc.) – jak to utrzymać?
-  3. Ile maksymalnie dopuszczamy dla każdego użytkownika urządzeń?
-  4. Jak w prosty sposób urozmaicić przyporządkowywanie urządzeń do użytkowników (w sensie, żeby różni użytkownicy mieli różną liczbę urządzeń, jednocześnie utrzymując jakiś ustalony rozkład proporcji desktop/mobile…)?
-5. Jak ma przebiegać analiza fraz wyszukiwania? Co należy zrobić, czego potrzebujemy? Budowanie ontologii, bazy wiedzy na podstawie sparsowanych term? Zaprzęgnąć tutaj jakieś uczenie maszynowe / grupowanie / statystyki?
-6. Jak wyodrębnić z dostępnych danych odpowiednie cechy, na których wybrany model predykcyjny mógłby trenować?
+3. Jak ma przebiegać analiza fraz wyszukiwania? Co należy zrobić, czego potrzebujemy? Budowanie ontologii, bazy wiedzy na podstawie sparsowanych term? Zaprzęgnąć tutaj jakieś uczenie maszynowe / grupowanie / statystyki?
+4. Jak wyodrębnić z dostępnych danych odpowiednie cechy, na których wybrany model predykcyjny mógłby trenować?
 
 
 ## TODO:
 
 1. Przygotowanie i analiza zbioru danych:
-  1. usunięcie użytkowników z małą ilością zapytań
-  2. statystyki
-  3. dołożenie atrybutu *DeviceID* w sensowny sposób
+  1. usunięcie użytkowników z małą ilością zapytań **[zrobione]**
+  2. statystyki **[zrobione]**
+  3. dołożenie atrybutu *DeviceID* w sensowny sposób **[zrobione]**
   4. wydzielenie zbiorów danych treningowych i testowych
 2. Ustalić zakres projektu oraz podstawową funkcjonalność i architekturę:
   1. interfejs użytkownika
