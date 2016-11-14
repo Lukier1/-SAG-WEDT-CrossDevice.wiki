@@ -11,7 +11,7 @@ Część agentowa: rozproszona architektura dla wielu strumieni danych
 
 ### Harmonogram:
 
-- 10.11 - uzgodnienie zakresu i wstępnej koncepcji realizacji
+- ~~10.11 - uzgodnienie zakresu i wstępnej koncepcji realizacji~~
 - 9.12 - zakończone projektowanie i wybrana platforma implementacji
 - 25.01 - krótka (5min) prezentacja wyników podczas wykładu
 - 27.01 - oddanie projektu, złożenie sprawozdań
@@ -79,13 +79,13 @@ https://www.crosswise.com/cross-device-learning-center/device-map-accuracy-preci
 * zasięg, skala: *recall = true positives / (true positives + false negatives)*
 * najbardziej reprezentatywnymi z powyższych są: precision, specificity i recall
 
-**False positive** – incorrect prediction that connection exists between two devices
+**False positive (FP)** – incorrect prediction that connection exists between two devices
 
-**True posistive** – correct prediction that connection exists
+**True posistive (TP)** – correct prediction that connection exists
 
-**False negative** - incorrect prediction that connection doesn’t exist
+**False negative (FN)** - incorrect prediction that connection doesn’t exist
 
-**True negative** - correct prediction that connection doesn’t exist
+**True negative (TN)** - correct prediction that connection doesn’t exist
 
 **Część tekstowa: research papers:**
 * Behavior-driven Clustering of Queries into Topics:
@@ -128,10 +128,14 @@ LDA modelling - libraries:
 
 ## Problemy, wyzwania, rzeczy do ustalenia...
 
-1. Jaki konkretnie mamy cel do zrealizowania? Jak dany aplikacja ma się przysłużyć użytkownikowi? Ma tylko pokazać prawdopodobne powiązania między określonymi urządzeniami/użytkownikami (w sensie, że to jest z określonym prawdopodobieństwem ten sam użytkownik) czy też oferować coś więcej? Jeśli tak, to co?
-2. Jak użyć wartości atrybutu *ItemRank*? Może w czymś pomóc?
-3. Jak ma przebiegać analiza fraz wyszukiwania? Co należy zrobić, czego potrzebujemy? Budowanie ontologii, bazy wiedzy na podstawie sparsowanych term? Zaprzęgnąć tutaj jakieś uczenie maszynowe / grupowanie / statystyki?
-4. Jak wyodrębnić z dostępnych danych odpowiednie cechy, na których wybrany model predykcyjny mógłby trenować?
+1. Jak dogadywać się z bazą semantyczną WordNet?
+2. Jak użyć wartości atrybutu *ItemRank*? Może nam w czymś pomóc?
+3. Jak ogarniać nazwy własne, skrótowce, etc.?
+4. Jak ogarniać literówki i błędy ortograficzne?
+5. Jak wydobywać właściwe termy i nazwy z *ClickURL*? Będziemy to robić w ogóle?
+6. Ile różnych typów agentów? Jaka hierarchia systemu agentowego? Jakie zasady komunikacji i wymiany informacji między nimi?
+7. Ile baz danych potrzebujemy? W jakich postaciach/formach? Jakie dane przechowujemy i gdzie?
+8. Jak wydajnie liczyć metryki na bieżąco? Jak sprawdzać dotychczasowe wyniki działania systemu z danymi ewaluacyjnymi? W jakiej bazie i jak będziemy trzymać te dane ewaluacyjne?
 
 
 ## TODO:
@@ -142,7 +146,7 @@ LDA modelling - libraries:
   3. dołożenie atrybutu *DeviceID* w sensowny sposób **[zrobione]**
   4. wydzielenie zbiorów danych treningowych i testowych
 2. Ustalić zakres projektu oraz podstawową funkcjonalność i architekturę:
-  1. interfejs użytkownika
+  1. interfejs użytkownika **[po części zrobione]**
   2. wczytywanie danych i ich przetwarzanie (SQL vs NoSQL; dostęp bezpośredni vs ORM)
   3. część agentowa (czym są wspomniane strumienie danych? jakie funkcje mają mieć poszczególni agenci? ile tych agentów ma być?)
   4. część analizy fraz wyszukiwania (na czym konkretnie ma to polegać?)
