@@ -2,7 +2,8 @@
 
 <img src="https://github.com/Lukier1/-SAG-WEDT-CrossDevice/blob/master/koncepcje/ekstrakcja_kategorii_ogolnie.png" width="600">
 
-* można by użyć sytuacji kliknięcia w link (wtedy istnieje *ClickURL*) oraz wartość *ItemRank* do ustalenia wag dla poszczególnych odkrytych kategorii zapytań - tylko jak to dokładnie zrobić?
+* można by użyć sytuacji kliknięcia w link (wtedy istnieje *ClickURL*) oraz wartość *ItemRank* do ustalenia wag dla poszczególnych odkrytych kategorii zapytań - tylko jak to dokładnie zrobić? [*ItemRank* (jego wartość) i obecność *ClickURL* może podbić "wagę" danego zapytania (bo prawdopodobnie oznacza, że użytkownik znalazł to, czego szukał)]
+* moża wykorzystać *ClickURL*e do wiązania / nadawania podobnych znaczeń zapytaniom, które zawierają różne, mało związane ze sobą termy
 * baza *kategorie zapytań* przechowuje listę kategorii/tematów zapytań z ich wagami dla każdego urządzenia, np.:
 *{DeviceID: 121, Topics: {'sport': 10%, 'travel': 70%, 'porn': 20%}}*
 * co z obsługą i interpretacją nazw własnych?
@@ -43,3 +44,40 @@
 * umożliwienie użytkownikowi ustalenia progu dla "właściwych" powiązań (1-100%) (???)
 * jak system jest uruchamiany? Przycisk *Start/Znajdź powiązania* i tyle?
 * czy udostępniamy użytkownikowi możliwość "nieinwazyjnego" zatrzymania działania i sprawdzenie rezultatu po zatrzymaniu?
+
+**Bazy danych:**
+
+1. dane ewaluacyjne
+2. dane wejściowe
+3. baza powiązań między urządzeniami
+4. "bazy robocze" wykorzystywane do ekstrakcji i interpretacji zapytań i znajdowania powiązań między urządzeniami:
+  1. tematy/kategorie zapytań per urządzenie
+  2. statystyki zapytan per urządzenie
+  3. etc.
+
+**Zadanie realizowane przez aktorów/agentów:**
+
+1. odczytywanie danych z bazy wejściowej
+2. odczytywanie danych ewaluacyjnych
+3. odczytywanie bazy powiązań między urządzeniami
+4. zapisywanie do bazy powiązań między urządzeniami
+5. parsowanie zapytania: tokenizacja, poprawianie literówek i innych błędów
+6. parsowanie zapytania: liczenie statystyk zapytania
+7. parsowanie zapytania: ekstrakcja i interpretacja nazw własnych
+8. liczenie statystyk zapytań danego urządzenia
+9. ekstrakcja/interpretacja tematów/kategorii zapytań z tokenów i nazw własnych
+10. odczyt/zapis do "baz roboczych"
+11. szukanie powiązań między urządzeniami: obliczanie stopnia pokrycia tematów/kategorii zapytań danej pary urządzeń
+12. szukanie powiązań między urządzeniami: obliczanie i intepretacja różnic między statystykami zapytań danej pary urządzeń
+13. szukanie powiązań między urządzeniami: obliczanie prawdopodobieństwa powiązania między daną parą urządzeń (na podstawie wyników z (11) i (12))
+14. (ocena rezultatów: obliczenie FN, TN, FP, TP i metryk)
+
+**Potencjalne grupy aktorów/agentów:**
+
+(każda grupa ma swojego *nadzorcę*, cały system powołuje do życia i kontroluje **główny nadzorca**)
+
+1. parsowanie zapytań urządzeń
+2. formułowanie tematów/kategorii zapytań i ich prawdopodobieństw
+3. liczenie i porównywanie statystyk dotyczących zapytań urządzeń
+4. szukanie powiązań między urządzeniami
+5. (liczenie metryk aktualnego rezultatu działania systemu)
