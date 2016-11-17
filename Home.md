@@ -7,7 +7,7 @@ Cześć tekstowa: Analiza fraz wyszukiwania
 
 Część agentowa: rozproszona architektura dla wielu strumieni danych
 
-**słowa kluczowe:** *probabilistic device matching, predictive modelling, record linkage, cross-device search, query classification, topic modelling, query clustering, query expansion, LDA - Latent Dirichlet Allocation, SLA - Search Log Analysis*
+**słowa kluczowe:** *probabilistic device matching, predictive modelling, record linkage, cross-device search, query classification, topic modelling, query clustering, query expansion, LDA - Latent Dirichlet Allocation, SLA - Search Log Analysis, NER - named-entity recognition, NED - named-entity disambiguation, entity linking*
 
 ### Harmonogram:
 
@@ -105,25 +105,6 @@ http://www.cs.ust.hk/faculty/wilfred/paper/dasfaa13b.pdf
 
 **Część tekstowa: pozostałe:**
 * https://en.wikipedia.org/wiki/Web_query_classification
-
-**Platformy, technologie:**
-
-- Java, Scala, Python
-- systemy agentowe: [Java/Scala] Akka, JADEX, JADE, [Python] SPADE, Pykka, Pulsar
-- uczenie maszynowe, NLP: [Java/Scala] MLlib, Java-ML, OpenNLP, ScalaNLP, [Python] numpy, scipy, scikit-learn, NLTK, [Java/Scala/Python] xgboost
-- różne: GraphX, mongodb, sqlite, MySQL
-
-analiza semantyczna tekstu - biblioteki:
-- http://www.nzdl.org/Kea/index.html
-- https://github.com/aneesha/RAKE
-- https://github.com/ziqizhang/jate
-
-LDA modelling - libraries:
-- https://rstudio-pubs-static.s3.amazonaws.com/79360_850b2a69980c4488b1db95987a24867a.html
-- http://spark.apache.org/docs/latest/mllib-clustering.html#latent-dirichlet-allocation-lda
-- http://www-nlp.stanford.edu/software/tmt/tmt-0.4/
-- http://lintool.github.io/Mr.LDA/
-- https://databricks.com/blog/2015/03/25/topic-modeling-with-lda-mllib-meets-graphx.html
 
 
 ## Problemy, wyzwania, rzeczy do ustalenia...
