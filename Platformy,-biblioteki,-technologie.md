@@ -33,15 +33,9 @@ Akka: http://akka.io/
 
 **Stanford NLP libraries** - statistical NLP, deep learning NLP, and rule-based NLP tools for major computational linguistics problems, which can be incorporated into applications with human language technology needs (http://nlp.stanford.edu/software/index.shtml):
 - CoreNLP - integrated suite of natural language processing tools for English, Spanish, and (mainland) Chinese in Java, including tokenization, part-of-speech tagging, named entity recognition, parsing, and coreference
-- Parser - Implementations of probabilistic natural language parsers in Java: PCFG and dependency parsers, a lexicalized PCFG parser, a super-fast neural-network dependency parser, and a deep learning reranker
-- POS tagger - A maximum-entropy (CMM) part-of-speech (POS) tagger for English, Arabic, Chinese, French, German, and Spanish, in Java
-- NER (Named-entity recognizer) - A Conditional Random Field (CRF) sequence model, together with well-engineered features for Named Entity Recognition in English, Chinese, German, and Spanish
-- RegexNER - Deterministically tag NER sequences with regular expressions.
-- Coreference Resolution
+- **NER (Named-entity recognizer) - A Conditional Random Field (CRF) sequence model, together with well-engineered features for Named Entity Recognition in English, Chinese, German, and Spanish**
+- **RegexNER - Deterministically tag NER sequences with regular expressions**.
 - Classifier
-- EnglishTokenizer
-- TokensRegex
-- ...
 
 WordNet
 --
