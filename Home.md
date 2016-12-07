@@ -105,6 +105,7 @@ http://www.cs.ust.hk/faculty/wilfred/paper/dasfaa13b.pdf
 
 **Część tekstowa: pozostałe:**
 * https://en.wikipedia.org/wiki/Web_query_classification
+* liczenie odległości KL, python: https://gist.github.com/shingoOKAWA/b8f92cc0f6f0183767dc
 
 
 ## Problemy, wyzwania, rzeczy do ustalenia...
