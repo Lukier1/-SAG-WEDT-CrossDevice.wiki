@@ -1,6 +1,6 @@
 Wstępne info
 --
-* **Co mamy:** bazę wszystkich dokumentów (BWD) -> z niej wyciągamy *devId* i *topicDist*
+* **Co mamy:** bazę wszystkich dokumentów (BWD) -> z niej wyciągamy *devId* i *topicDist* (jeśli są tam przechowywane, jeśli nie -> wyciągamy je na podstawie *devId* z *TopicModelu*)
 * **Co potrzebne:** baza grup powiązanych urządzeń (BGU), w której każdy wpis do zbiór *devId* powiązanych urządzeń (dla przyspieszenia dostępu do danych można te wpisy indeksować pierwszym *devId* z tej grupy, wtedy baza wygląda np. tak:
 [ 1: {1,5,7}, 2: {2,3,4}, 6: {6,8} ])
 * **opcjonalnie:** cache *ŁĄCZY* (patrz: kroki algorytmu); cache rozkładów tematów *topicDist* dla wybranych dokumentów
