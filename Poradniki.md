@@ -1,3 +1,41 @@
+# Logowanie do terminala/pliku - co i jak? by Dawid ©
+
+### Co do logów pochodzących bezpośrednio z używanych bibliotek
+1. **MALLET:**
+  * korzysta z Javowego interfejsu logowania - java.util.logging
+  * żeby ujarzmić jego wpisy stworzyłem plik konfiguracyjny, z którego domyślnie będzie ten logger korzystał: `resources/cc.mallet.util.resources/logging.properties` wzięty prosto z githuba MALLETa i zedytowany w ostatniej linijce
+  * ostatni wpis w tym pliku: `cc.mallet.topics.ParallelTopicModel.level = OFF` oznacza wyłączenie logowania pochodzące z klasy `ParallelTopicModel`, które jest naszym modelem LDA
+  * jeśli chcemy włączyć logowanie z tej klasy zamiast *OFF* ustawiamy inny poziom logowania (*ALL > SEVERE > WARNING > INFO > CONFIG > FINE > FINER > FINEST > OFF*)
+2. **MongoDB i Akka:**
+  * mongo i Akka korzystają z API *SLF4J*, który może mieć różne backendy logowania -> u nas jest *log4j 1.2*
+  * sterowanie poziomami logowania i miejscami docelowymi logów odbywa się za pośrednictwem pliku konfiguracyjnego `resources/log4j.properties`, w którym skonfigurowany jest `rootLogger`, który jest głównym i domyślnym loggerem log4j
+  * appender `STDOUT` to konsolowe wyjście `rootLogger`a
+  * appender `FILE` to plikowe (określone podaną ścieżką zapisu) wyjście `rootLogger`a 
+  * `rootLogger` jest wspólny dla Mongo i Akki!
+3. **Stanford NLP**:
+  * co prawda Stanford NLP korzysta z *Redwood loggera*, tak w przypadku wpisów do terminala pochodzących z POS taggera i klasyfikatora NER nie są wpisami loggera tylko printami klasy Timing -> pozbycie się tego wymagałoby zmiany kodu źródłowego i rekompilacji biblioteki...
+
+## DevMatchLogger
+* klasa z małym API do wypluwania loggerów **log4j** do pliku i/lub stdout w `utils/DevMatchLogger`
+* na tę chwilę loggery zostały umieszczone w kluczowych miejscach: `DeviceMatcherApp`, `IDServeActor`, `NLPProxyActor`, `NLPWorkerActor`
+* poziomy logowania log4j: `ALL > DEBUG > INFO > WARN > ERROR > FATAL > OFF`
+* **polecany sposób użycia:** zadeklarować i zainicjować logger z określonymi parametrami za pośrednictwem pierwszej metody `getLogger()` bezpośrednio w klasie, której działanie chcemy logować, np.:
+
+```
+class TwojaKlasa {
+  val TO_FILE = true     // flaga zapisu logów do pliku
+  val TO_STDOUT = true   // flaga zapisu logów do terminala
+  val logger = DevMatchLogger.getLogger("Na przyklad nazwa klasy", log4j.Level.DEBUG, TO_FILE, "nazwa_pliku.log", TO_STDOUT)
+
+  def func(): Unit = {
+    logger.debug("debug msg")
+    logger.info("normal/info msg")
+    logger.warn("warning msg")
+    logger.fatal("fatal error msg")
+    logger.error("error msg")
+  }
+```
+
 # Jak zrobić migrację z sqlite do mongodb by Szimi ©
 
 ### I  Wygeneruj CSV z danymi:
