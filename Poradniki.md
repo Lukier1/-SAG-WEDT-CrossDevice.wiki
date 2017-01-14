@@ -64,3 +64,22 @@ class TwojaKlasa {
 7. Na końcu naciśnij Start Import i bądź bardzo cierpliwy - u mnie zajęło 1h 10min
 
 --
+
+#Tworzenie kolekcji AnonDevice by Szimi ©
+
+###1. Przy włączonym mongod odpalamy w intellishellu mongo skrypt:
+
+
+`db.DeviceQuery.aggregate(`
+	`{`
+	  	`$project: {_id: 1, AnonId:1, DeviceId:1 }`
+	`},`
+	`{`
+	  	`$group: { _id: "$DeviceId", AnonId: { $first : "$AnonId" }}`
+	`},`
+	`{`
+	  	`$out: "AnonDevice"`
+	`}`
+`);`
+
+Stworzy on dodatkową kolekcję o nazwie AnonDevice, z kolumnami: _id i AnonId, odpowiadającymi kolumnom DeviceId i AnonId z kolekcji DeviceQuery.
